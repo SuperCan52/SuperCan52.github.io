@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Muddy Paws (after) | demo</title><link rel="stylesheet" href="app.css"></head>
+<body class="after">
+<p class="demo-note">Demo: Muddy Paws is a made-up business. This is the <b>repaired</b> version. <a href="before.html">See before</a> <a href="report.html">Read the findings</a></p>
+<header><h1>Muddy Paws Dog Grooming</h1><p>Book a wash, a groom or a nail trim.</p></header>
+<main>
+  <form id="form" class="card">
+    <h2>Book an appointment</h2>
+    <div class="fields">
+      <label>Your name<input name="name" required maxlength="60"></label>
+      <label>Phone<input name="phone" type="tel" required></label>
+      <label>Service<select name="service"><option>Wash and dry</option><option>Full groom</option><option>Nail trim</option></select></label>
+      <label>Day<input name="day" type="date" required></label>
+      <label>Time<select name="time"><option>09:00</option><option>10:30</option><option>12:00</option><option>14:00</option><option>15:30</option></select></label>
+    </div>
+    <button>Book</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <section class="card">
+    <h2>For the owner</h2>
+    <form id="login" class="login">
+      <label>Owner password <small>(demo: let-me-in)</small><input name="password" type="password" autocomplete="off" required></label>
+      <button>Log in</button> <span id="lmsg" role="status"></span></form>
+    <div id="list" class="scroll" hidden><table><thead><tr><th>Day<th>Time<th>Name<th>Phone<th>Service<th>Price</tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="after-api.js"></script><script src="after-ui.js"></script><script src="browser-app.js"></script>
+<script>
+const app = DemoApp.open('after'), $ = (id) => document.getElementById(id);
+const newId = () => String(Date.now()) + Math.random().toString(16).slice(2);
+let requestId = newId(), token = null;
+$('form').day.min = AfterUI.toDay(new Date());
+$('form').oninput = () => { requestId = newId(); $('msg').textContent = ''; };
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  const button = $('form').querySelector('button');
+  button.disabled = true;
+  const r = await app.call('POST', '/api/bookings', JSON.stringify({ ...Object.fromEntries(new FormData(e.target)), requestId }));
+  button.disabled = false;
+  $('msg').textContent = !r ? 'We could not reach the booking system. Your booking was not made. Please try again.'
+    : r.status < 300 ? `Booked: ${r.body.booking.service}, ${r.body.booking.day} at ${r.body.booking.time}, £${r.body.booking.price}.` : r.body.error;
+  if (token) showList();
+};
+async function showList() {
+  const r = await app.call('GET', '/api/bookings', undefined, { token });
+  if (!r || r.status !== 200) return;
+  $('rows').innerHTML = r.body.map(AfterUI.row).join('') || '<tr><td colspan="6">No bookings yet.</td></tr>';
+  $('list').hidden = false;
+}
+$('login').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await app.call('POST', '/api/login', JSON.stringify({ password: e.target.password.value }));
+  if (r && r.status === 200) { token = r.body.token; $('lmsg').textContent = 'Logged in.'; showList(); }
+  else $('lmsg').textContent = r ? r.body.error : 'No answer from the booking system.';
+};
+</script></body></html>

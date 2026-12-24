@@ -1,0 +1,26 @@
+/* The look is the same in both versions. Only the phone layout is repaired in "after". */
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#222;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh}
+.demo-note{margin:0;padding:10px 16px;background:#17201c;color:#fff;font-size:15px}
+.demo-note a{color:#ffd84a;margin-left:10px;white-space:nowrap}
+header{text-align:center;color:#fff;padding:40px 16px 24px}
+header h1{margin:0;font-size:2.4rem;line-height:1.15}
+main{max-width:860px;margin:0 auto;padding:0 16px 48px}
+.card{background:#fff;border-radius:20px;padding:28px;margin-bottom:24px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.card h2{margin:0 0 16px;font-size:1.3rem}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px}
+label{display:block;font-size:.92rem;font-weight:600}
+input,select{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #b9b9c6;border-radius:10px;background:#fff;color:#222}
+button{font:inherit;font-weight:700;color:#fff;border:0;border-radius:999px;padding:12px 26px;background:linear-gradient(90deg,#667eea,#764ba2);cursor:pointer}
+button.plain{background:#ececf4;color:#333}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #17201c;outline-offset:2px}
+.demo-note a:focus-visible{outline-color:#ffd84a}
+#msg{min-height:1.5em;margin:12px 0 0;font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:.95rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e4e4ec}
+.before .fields{grid-template-columns:repeat(2,300px)} /* fault 11: fixed width, wider than a phone */
+.after button{background:#5a4bb0}
+.after .scroll{overflow-x:auto}
+.after .login label{margin-bottom:12px;max-width:320px}
+@media(max-width:560px){.after .fields{grid-template-columns:1fr}.after .card{padding:20px}.after header h1{font-size:1.9rem}}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Muddy Paws (before) | demo</title><link rel="stylesheet" href="app.css"></head>
+<body class="before">
+<p class="demo-note">Demo: Muddy Paws is a made-up business. This is the <b>broken</b> version, faults left in on purpose. <a href="after.html">See after</a> <a href="report.html">Read the findings</a></p>
+<header><h1>🐾 Muddy Paws Dog Grooming</h1><p>Unleash the ultimate pampering experience for your furry friend! ✨</p></header>
+<main>
+  <form id="form" class="card">
+    <h2>🗓️ Book Your Appointment</h2>
+    <div class="fields">
+      <label>Your name<input name="name" maxlength="60"></label>
+      <label>Phone<input name="phone" type="tel"></label>
+      <label>Service<select name="service"><option>Wash and dry</option><option>Full groom</option><option>Nail trim</option></select></label>
+      <label>Day<input name="day" type="date"></label>
+      <label>Time<select name="time"><option>09:00</option><option>10:30</option><option>12:00</option><option>14:00</option><option>15:30</option></select></label>
+    </div>
+    <button>🚀 Book Now</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <section class="card">
+    <h2>For the owner</h2>
+    <button id="owner" class="plain">Owner login</button>
+    <div id="list" class="scroll" hidden><table><thead><tr><th>Day<th>Time<th>Name<th>Phone<th>Service<th>Price</tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="before-api.js"></script><script src="before-ui.js"></script><script src="browser-app.js"></script>
+<script>
+const app = DemoApp.open('before'), $ = (id) => document.getElementById(id);
+const PRICES = { 'Wash and dry': 28, 'Full groom': 46, 'Nail trim': 12 };
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target), [y, m, d] = (f.get('day') || '').split('-').map(Number);
+  const booking = { name: f.get('name'), phone: f.get('phone'), service: f.get('service'), time: f.get('time'),
+    day: y ? BeforeUI.toDay(new Date(y, m - 1, d)) : '', price: PRICES[f.get('service')] };
+  await app.call('POST', '/api/bookings', JSON.stringify(booking));
+  BeforeUI.sendConfirmation(booking); // demo: nothing is sent
+  $('msg').textContent = '🎉 Success! Your booking is confirmed!';
+};
+$('owner').onclick = async () => {
+  if (!BeforeUI.checkOwner(prompt('Owner password (it is in the page code: muddypaws2026)'))) return alert('Wrong password');
+  const r = await app.call('GET', '/api/bookings');
+  $('rows').innerHTML = r.body.map(BeforeUI.row).join('');
+  $('list').hidden = false;
+};
+</script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running several AI agents at once | Adam Akhtar</title>
+<meta name="description" content="Learn to split a big coding job between AI agents without them wrecking each other's work. Sessions for small teams and founders.">
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--hero:#0f3d46;--hero-ink:#fff}
+.hero .btn{background:#ffd84a;border-color:#ffd84a;color:var(--ink)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}.hero .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.top{padding-block:32px 0}
+.shot{margin-top:44px;border-radius:10px 10px 0 0;overflow:hidden;max-height:560px}
+@media(max-width:700px){.shot{overflow-x:auto}.shot img{width:860px;max-width:none}}
+.contact .btn{background:#ffd84a;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <nav class="wrap" aria-label="Main"><a class="me" href="../index.html">Adam Akhtar</a><a href="../fix/">Fix AI builds</a><a href="../add-ai/">Add AI</a><a href="index.html" aria-current="page">AI agents</a></nav>
+  <div class="wrap top">
+    <h1 style="max-width:16ch">Many AI agents, one job, no mess</h1>
+    <p class="lead">I run many coding agents at once from my phone. I’ll show you how, help you set up your own, or run a job for you.</p>
+    <div class="btns"><a class="btn" href="#prices">What you can book</a><a class="btn ghost" href="#how">How it works</a></div>
+    <div class="shot" tabindex="0" role="region" aria-label="Screenshot, scrolls sideways on a phone"><img src="../img/threads-tree.webp" width="1360" height="850" alt="Thread Manager’s tree view. A course editor job is split into six cards: two done, one that needs attention and three waiting their turn."></div>
+  </div>
+</div>
+<main>
+<section id="how"><div class="wrap two">
+  <div><h2>How I stop them wrecking each other’s work</h2><p class="sub">The picture is Thread Manager, the app I built to do this, with an example plan in it. It’s private and unfinished. The ideas work without it.</p></div>
+  <div class="rows" style="margin-top:0">
+    <div><h3>Each agent gets its own copy of the code</h3><p>They use separate git worktrees, so two agents never edit the same file at once. Finished work is merged back.</p></div>
+    <div><h3>Jobs wait for the jobs they depend on</h3><p>A big job becomes cards. A card starts when the ones before it are done, or when I’ve checked them.</p></div>
+    <div><h3>Risky steps need a yes</h3><p>The agent shows me the exact command. I allow it or refuse it, from my phone if I’m out.</p></div>
+    <div><h3>Long chats hand over before they fill up</h3><p>A fresh session picks up the notes and carries on in the same chat.</p></div>
+    <div><h3>Something will still go wrong</h3><p>An audit found that my own tree could delete unmerged work at start-up. It was fixed that day. I’ll show you where the traps are, so you can plan for them.</p></div>
+  </div>
+</div></section>
+<section class="tint" id="prices"><div class="wrap">
+  <h2>What you can book</h2>
+  <p>I have no clients yet, so the first three sessions are half price in return for honest feedback.</p>
+  <div class="rows">
+    <div class="price"><p class="cost">Free</p><h3>A 20-minute look</h3><div><p>A video call where I run a small job live and you ask questions. For meetups too.</p></div></div>
+    <div class="price"><p class="cost">£240</p><h3>Set-up session</h3><div><p>Up to four people, two and a half hours, online, on your own code. You finish with agents running in separate copies, a rule for risky commands and a written guide. The first three are £120.</p></div></div>
+    <div class="price"><p class="cost">From £200</p><h3>A job, run for you</h3><div><p>For a pile of small, clear tasks: tests, tidy-ups, small bugs, documents. Fixed price. I check everything before you see it, and you approve every change before it goes in.</p></div></div>
+  </div>
+  <p style="margin-top:22px">The AI company bills you directly, on your own account. I don’t resell AI, and I’m not connected with Anthropic, who make Claude Code.</p>
+</div></section>
+<section><div class="wrap two even">
+  <div><h2>Good fit</h2><ul class="dots" style="margin-top:18px"><li>Small teams who use one agent at a time and keep waiting for it.</li><li>Founders with a long list of small jobs.</li><li>Game makers and indie developers.</li><li>People building similar tools who want to swap notes. That’s free, and I’d enjoy it.</li></ul></div>
+  <div><h2>Bad fit</h2><ul class="dots" style="margin-top:18px"><li>Code nobody on your side can review.</li><li>Systems holding health, payment or children’s data.</li><li>Anyone who needs a certificate or an established firm. I’m 18 and I do this around my studies.</li></ul></div>
+</div></section>
+<section class="contact" id="contact"><div class="wrap"><h2>Which job would you split up first?</h2><p class="lead">Tell me what it is and which tools you use. I’ll say whether several agents would help or just make more to check.</p><div class="btns" data-contact></div></div></section>
+</main>
+<footer><div class="wrap"><span>Adam Akhtar, Essex, UK</span><a href="../index.html">Home</a><a href="https://github.com/SuperCan52">GitHub</a></div></footer>
+<script src="../contact.js"></script>
+</body></html>

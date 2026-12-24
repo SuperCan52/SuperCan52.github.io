@@ -1,0 +1,17 @@
+.chat{background:#fff;color:var(--ink);border-radius:10px;padding:16px;min-width:0}
+.chat .who{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chat .who button,.chat .tries button{font:inherit;font-size:1rem;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;text-align:left}
+.chat .who button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chat .tries button{border-color:#b7c4bd}
+.chat .tries button:hover,.chat .who button:hover{border-color:var(--link)}
+.chat .log{height:290px;overflow-y:auto;border-block:1px solid var(--line);padding-block:12px;display:flex;flex-direction:column;gap:8px}
+.chat .log p{padding:9px 13px;border-radius:10px;max-width:88%}
+.chat .bot{background:#e6f2ea;align-self:flex-start}
+.chat .you{background:var(--ink);color:#fff;align-self:flex-end}
+.chat .tries{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+.chat form{display:flex;gap:8px}
+.chat input{flex:1;min-width:0;font:inherit;padding:11px 12px;border:1.5px solid var(--ink);border-radius:8px}
+.chat .btn{padding:11px 18px}
+.owner{border:2px solid var(--ink);border-radius:10px;padding:18px;min-height:200px;background:#fff}
+.owner .msg{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.owner .empty{color:var(--soft)}
